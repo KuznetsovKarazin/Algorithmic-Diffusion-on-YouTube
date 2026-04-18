@@ -1,0 +1,1 @@
+Weekly aggregate dynamics: views, subscribers, active channels, upload activity. DST artifact removed — no duplicate date entries. Source for Fig02.

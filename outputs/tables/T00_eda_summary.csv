@@ -1,0 +1,11 @@
+metric,value
+channels,"136,470"
+channels (with timeseries),"133,364"
+timeseries rows (clean),"18,872,499"
+period,2015-01-05 -- 2019-09-30
+median time_to_peak,57.0 weeks
+median n_weeks,156.0
+median decay_rate,0.277
+categories,15
+figures saved,5 (Fig01-Fig05)
+tables saved,10 (T01-T10)

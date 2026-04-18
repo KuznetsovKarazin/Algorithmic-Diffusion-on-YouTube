@@ -1,0 +1,1 @@
+LightGBM gain-based importance (T16). NOTE: gain is biased toward high-cardinality features. See T16b (SHAP) for reliable importance. Discrepancy between T16 and T16b discussed in Section 4.6.

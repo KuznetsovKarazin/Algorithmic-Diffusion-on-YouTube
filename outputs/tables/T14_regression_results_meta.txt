@@ -1,0 +1,1 @@
+Regression comparison including naive baseline (log_subs only). Naive R2 ~ 0.49 confirms full model adds substantial predictive value (+0.28 R2). 5-fold CV std ~ 0.003-0.005 confirms stability. Table 3 in paper.

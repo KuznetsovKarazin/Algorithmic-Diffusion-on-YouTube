@@ -1,0 +1,1 @@
+Temporal split experiment: train on channels peaking before 2018, test on channels peaking in 2018-2019 (stricter evaluation). NOTE: log_subs/log_rank measured at Oct 2019 crawl for all channels — acknowledged limitation for forecasting applications. Consistent R2 ranking confirms findings are not artefacts of random split.

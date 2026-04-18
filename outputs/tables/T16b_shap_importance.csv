@@ -1,0 +1,25 @@
+feature,mean_abs_shap,shap_pct
+log_rank,0.3079,29.3100
+coeff_variation,0.1437,13.6700
+log_subs,0.1352,12.8700
+log_sub_growth,0.0932,8.8700
+decay_rate,0.0870,8.2800
+log_upload_freq,0.0638,6.0700
+n_weeks,0.0570,5.4200
+cat_Howto & Style,0.0341,3.2400
+cat_People & Blogs,0.0245,2.3300
+cat_Education,0.0213,2.0300
+cat_Music,0.0188,1.7900
+cat_Gaming,0.0134,1.2800
+zero_frac,0.0115,1.0900
+time_to_peak,0.0113,1.0800
+cat_Science & Technology,0.0061,0.5800
+cat_Entertainment,0.0053,0.5000
+channel_age_days,0.0051,0.4900
+cat_Film and Animation,0.0035,0.3300
+cat_Sports,0.0022,0.2100
+cat_Pets & Animals,0.0016,0.1600
+cat_News & Politics,0.0012,0.1200
+cat_Comedy,0.0011,0.1000
+cat_Nonprofits & Activism,0.0011,0.1000
+cat_Travel & Events,0.0008,0.0800

@@ -1,0 +1,53 @@
+# ── Data files (large, download from Zenodo) ──────────────────────
+data/
+*.tsv.gz
+*.jsonl.gz
+*.jsonl.zst
+*.feather
+
+# ── Large ML outputs ───────────────────────────────────────────────
+outputs/tables/T07_diffusion_features.csv
+outputs/tables/T11_ml_dataset.csv
+outputs/models/
+
+# ── Python environment ─────────────────────────────────────────────
+env/
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# ── Jupyter ────────────────────────────────────────────────────────
+.ipynb_checkpoints/
+*.ipynb
+
+# ── OS / editor ────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~
+
+# ── LaTeX build artifacts ──────────────────────────────────────────
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.bbl
+paper/*.blg
+paper/*.synctex.gz
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.pdf
+
+# ── Misc ───────────────────────────────────────────────────────────
+*.pkl
+*.joblib

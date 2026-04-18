@@ -1,0 +1,25 @@
+feature,importance,importance_pct
+log_upload_freq,3878,12.5500
+log_sub_growth,3709,12.0000
+coeff_variation,3546,11.4700
+decay_rate,3188,10.3100
+n_weeks,3078,9.9600
+zero_frac,2668,8.6300
+log_subs,2469,7.9900
+time_to_peak,2445,7.9100
+log_rank,2424,7.8400
+channel_age_days,718,2.3200
+cat_Music,501,1.6200
+cat_Gaming,366,1.1800
+cat_Howto & Style,335,1.0800
+cat_Education,289,0.9300
+cat_People & Blogs,265,0.8600
+cat_Science & Technology,192,0.6200
+cat_Sports,155,0.5000
+cat_Entertainment,154,0.5000
+cat_Film and Animation,127,0.4100
+cat_Comedy,110,0.3600
+cat_Travel & Events,79,0.2600
+cat_Nonprofits & Activism,75,0.2400
+cat_Pets & Animals,75,0.2400
+cat_News & Politics,64,0.2100

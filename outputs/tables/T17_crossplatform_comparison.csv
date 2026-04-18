@@ -1,0 +1,4 @@
+paper,platform,platform_type,dataset,best_model,best_metric,top_predictor,top_strength,delay_dist,median_ttp,ttp_rank,ROC_AUC
+"Paper 1 (Reddit, 2025)",Reddit,Graph network — thread cascades,Synthetic + real Reddit threads,Gradient Boosting,R2 = 0.847,peak_speed_time,r = 0.995,Constant/Uniform/Exponential,hours-days,#1 — dominant predictor,N/A
+"Paper 2 (Telegram, 2026)",Telegram,Broadcast — star topology depth=1,"5,000+ forwarding cascades",Delay-driven star model,Median error < 10%,Forwarding delay distribution,Weibull/lognormal fit,Heavy-tailed (days),days,PARTIAL — shapes model not magnitude,N/A
+"Paper 3 (YouTube, this study)",YouTube,Algorithmic recommendation + subscriptions,"131,105 channels, 18.8M weekly obs",LightGBM,R2 = 0.7763  AUC = 0.9669,log_rank (SHAP),mean|SHAP|=0.3079 (29% of total),Heavy-tailed (weeks-months),57 weeks (~14 months),#14 in SHAP (1.1%) — near-irrelevant,0.9669

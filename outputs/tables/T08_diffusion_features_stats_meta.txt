@@ -1,0 +1,1 @@
+Descriptive statistics for derived diffusion features. Key finding: median time_to_peak = 57 weeks (vs. hours on Twitter, days on Telegram). Table 2 in Features/Methodology section.

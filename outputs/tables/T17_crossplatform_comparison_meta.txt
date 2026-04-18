@@ -1,0 +1,1 @@
+Three-platform comparison (Papers 1-3). Central finding: time_to_peak r=0.995 on Reddit, rank #14 on YouTube (SHAP 1.1%). Algorithmic mediation decouples temporal dynamics from coverage magnitude. Table 1 / Discussion in paper.

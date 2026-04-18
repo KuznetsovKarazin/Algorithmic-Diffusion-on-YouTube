@@ -1,0 +1,1 @@
+Final ML feature matrix. One row per channel. Column 'split' marks train/test (80/20, stratified). Use directly in src/models.py.

@@ -1,0 +1,1 @@
+Mean absolute SHAP values (5000-sample subset). Primary importance metric. log_rank dominates (29%): channel size is the structural driver. time_to_peak rank ~14 (1.1%): confirms near-irrelevance on YouTube. Contrast: Reddit Paper 1 time_to_peak rank #1.

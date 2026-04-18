@@ -1,0 +1,1 @@
+Main ML dataset — one row per channel. Features: time_to_peak, decay_rate, coeff_variation, zero_frac, upload_freq, log_subs, log_rank, sub_growth, channel_age_days, category. Regression target: log_peak. Classification target: virality_flag (top-10% peak within category). Source: df_timeseries_en + df_channels_en.

@@ -1,0 +1,1 @@
+Classification comparison including naive baseline. Naive AUC shows that log_subs alone is a strong ranker; full model improves F1 by adding temporal/behavioral features. Table 4.

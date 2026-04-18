@@ -1,0 +1,1 @@
+Class balance for virality_flag (classification target). By design: ~10% viral, ~90% non-viral (top-10% within category). Use in Methodology section to justify class weighting strategy.

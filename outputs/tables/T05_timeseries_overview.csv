@@ -1,0 +1,9 @@
+metric,value
+total_rows,"18,872,499"
+unique_channels,"133,516"
+weeks_per_channel_mean,141.4
+weeks_per_channel_median,156.0
+weeks_per_channel_p5,35
+weeks_per_channel_p95,185
+period_start,2015-01-05
+period_end,2019-09-30

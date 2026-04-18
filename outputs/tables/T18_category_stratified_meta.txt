@@ -1,0 +1,1 @@
+LightGBM performance by YouTube content category (test set). R2 range reflects content homogeneity within categories. Consistent format categories (Music, Gaming) predicted better than event-driven ones (News & Politics).

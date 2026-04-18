@@ -1,0 +1,1 @@
+Full Spearman correlation matrix. Key finding: log_subs/log_rank dominate (|rho|~0.70); time_to_peak has near-zero correlation with peak views (rho=0.056). Contrast: in Reddit paper, peak_speed_time had r=0.995.
