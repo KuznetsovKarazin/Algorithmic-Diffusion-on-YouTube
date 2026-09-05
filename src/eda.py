@@ -19,10 +19,20 @@ import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 import matplotlib.dates as mdates
+import matplotlib.ticker as mticker
 import seaborn as sns
 from tqdm import tqdm
 
 warnings.filterwarnings("ignore")
+
+# MDPI copy-edit fix: thousands separator for axis tick labels with >= 5 digits
+def _mdpi_comma(x, pos=None):
+    """MDPI rule: thousands separator only for numbers with 5+ digits.
+    Four-digit numbers (e.g. 1915, 8000) must stay unformatted."""
+    x = int(round(x))
+    return format(x, ",") if abs(x) >= 10000 else str(x)
+
+comma_fmt = mticker.FuncFormatter(_mdpi_comma)
 
 # ── Paths ────────────────────────────────────────────────────────────────────
 ROOT     = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -185,6 +195,7 @@ axes[0].hist(np.log10(ch["subscribers_cc"].dropna().clip(1)),
 axes[0].set_xlabel("log10(subscribers)")
 axes[0].set_ylabel("channels")
 axes[0].set_title("(a) Subscriber distribution")
+axes[0].yaxis.set_major_formatter(comma_fmt)
 axes[0].axvline(np.log10(ch["subscribers_cc"].median()),
                 color=PALETTE["coral"], linestyle="--", linewidth=1.2,
                 label=f"median={ch['subscribers_cc'].median()/1e3:.0f}k")
@@ -194,6 +205,7 @@ axes[1].hist(np.log10(ch["videos_cc"].dropna().clip(1)),
              bins=50, color=PALETTE["purple"], edgecolor="white", linewidth=0.4)
 axes[1].set_xlabel("log10(videos)")
 axes[1].set_title("(b) Video count distribution")
+axes[1].yaxis.set_major_formatter(comma_fmt)
 
 top12 = cat_dist.head(12)
 axes[2].barh(top12["category"][::-1], top12["n_channels"][::-1],
@@ -202,6 +214,7 @@ axes[2].set_xlabel("channels")
 axes[2].set_title("(c) Top-12 categories")
 axes[2].grid(axis="x", alpha=0.35)
 axes[2].grid(axis="y", alpha=0)
+axes[2].xaxis.set_major_formatter(comma_fmt)
 
 plt.suptitle("Figure 1. Channel structural characteristics (YouNiverse, n=136k)",
              fontsize=11, y=1.02)
@@ -398,6 +411,7 @@ axes[0, 0].hist(diff["time_to_peak"].clip(0, 150), bins=60,
 axes[0, 0].set_xlabel("weeks to peak")
 axes[0, 0].set_ylabel("channels")
 axes[0, 0].set_title("(a) Time to peak distribution")
+axes[0, 0].yaxis.set_major_formatter(comma_fmt)
 axes[0, 0].axvline(diff["time_to_peak"].median(), color=PALETTE["coral"],
                    linestyle="--", linewidth=1.2,
                    label=f"median={diff['time_to_peak'].median():.0f}w")
@@ -407,6 +421,7 @@ axes[0, 1].hist(diff["decay_rate"].dropna().clip(0, 1.5), bins=60,
                 color=PALETTE["pink"], edgecolor="white", linewidth=0.4)
 axes[0, 1].set_xlabel("decay rate (mean_after / peak)")
 axes[0, 1].set_title("(b) Post-peak decay rate")
+axes[0, 1].yaxis.set_major_formatter(comma_fmt)
 axes[0, 1].axvline(diff["decay_rate"].median(), color=PALETTE["coral"],
                    linestyle="--", linewidth=1.2,
                    label=f"median={diff['decay_rate'].median():.2f}")
@@ -416,16 +431,19 @@ axes[0, 2].hist(diff["log_peak"].dropna(), bins=60,
                 color=PALETTE["amber"], edgecolor="white", linewidth=0.4)
 axes[0, 2].set_xlabel("log10(peak delta views)")
 axes[0, 2].set_title("(c) Peak views magnitude")
+axes[0, 2].yaxis.set_major_formatter(comma_fmt)
 
 axes[1, 0].hist(diff["n_weeks"].clip(0, 260), bins=60,
                 color=PALETTE["teal"], edgecolor="white", linewidth=0.4)
 axes[1, 0].set_xlabel("weeks observed")
 axes[1, 0].set_title("(d) Observation length")
+axes[1, 0].yaxis.set_major_formatter(comma_fmt)
 
 axes[1, 1].hist(diff["upload_freq"].clip(0, 6), bins=60,
                 color=PALETTE["blue"], edgecolor="white", linewidth=0.4)
 axes[1, 1].set_xlabel("videos / week (mean)")
 axes[1, 1].set_title("(e) Upload frequency")
+axes[1, 1].yaxis.set_major_formatter(comma_fmt)
 
 top8_cats = diff["category"].value_counts().head(8).index
 df_top8   = diff[diff["category"].isin(top8_cats)]
@@ -480,8 +498,13 @@ corr_renamed = corr_mat.rename(index=labels, columns=labels)
 
 fig, ax = plt.subplots(figsize=(11, 9))
 mask = np.triu(np.ones_like(corr_renamed, dtype=bool), k=1)
+# MDPI copy-edit fix: use proper Unicode minus sign (U+2212) instead of
+# the plain ASCII hyphen that fmt=".2f" would otherwise bake into the image.
+annot_labels = corr_renamed.applymap(
+    lambda v: f"{v:.2f}".replace("-", "\u2212") if pd.notnull(v) else ""
+)
 sns.heatmap(
-    corr_renamed, mask=mask, annot=True, fmt=".2f",
+    corr_renamed, mask=mask, annot=annot_labels, fmt="",
     cmap="RdYlGn", center=0, vmin=-1, vmax=1,
     square=True, ax=ax, linewidths=0.3, linecolor="white",
     cbar_kws={"shrink": 0.75, "label": "Spearman rho"},
@@ -540,6 +563,7 @@ def plot_curve(ax, ch_id, color):
     ax.set_ylabel("k views/week", fontsize=8)
     ax.xaxis.set_major_locator(mdates.YearLocator())
     ax.xaxis.set_major_formatter(mdates.DateFormatter("'%y"))
+    ax.yaxis.set_major_formatter(comma_fmt)
     ax.tick_params(labelsize=8)
 
 for i, ch_id in enumerate(fast):

@@ -41,6 +41,12 @@ import shap
 
 warnings.filterwarnings("ignore")
 
+def _mdpi_comma(x, pos=None):
+    """MDPI rule: thousands separator only for numbers with 5+ digits.
+    Four-digit numbers (e.g. 1915, 2290) must stay unformatted."""
+    x = int(round(x))
+    return format(x, ",") if abs(x) >= 10000 else str(x)
+
 ROOT    = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TAB_DIR = os.path.join(ROOT, "outputs", "tables")
 FIG_DIR = os.path.join(ROOT, "outputs", "figures")
@@ -329,8 +335,21 @@ save_fig("Fig07_regression_predicted_vs_actual.png")
 # Fig09 — classification results (best model confusion matrix + metric bars)
 best_name = clf_df.loc[clf_df[clf_df["model"]!="Naive (log_subs only)"]["F1"].idxmax(), "model"]
 fig, axes = plt.subplots(1, 2, figsize=(13, 5))
-ConfusionMatrixDisplay(confusion_matrix(y_cte, clf_preds[best_name]),
-    display_labels=["Non-viral","Viral"]).plot(ax=axes[0], colorbar=False, cmap="Blues")
+
+# MDPI rule: thousands separator only for 5+ digit numbers (4-digit numbers,
+# e.g. 1915, must stay unformatted). sklearn's values_format applies one
+# format spec uniformly, so we draw the matrix manually to apply the rule
+# per-cell.
+cm = confusion_matrix(y_cte, clf_preds[best_name])
+axes[0].imshow(cm, cmap="Blues")
+cm_max = cm.max()
+for (i, j), v in np.ndenumerate(cm):
+    text_color = "white" if v > cm_max / 2 else "black"
+    axes[0].text(j, i, _mdpi_comma(v), ha="center", va="center",
+                 color=text_color, fontsize=11)
+axes[0].set_xticks([0, 1]); axes[0].set_xticklabels(["Non-viral", "Viral"])
+axes[0].set_yticks([0, 1]); axes[0].set_yticklabels(["Non-viral", "Viral"])
+axes[0].set_xlabel("Predicted label"); axes[0].set_ylabel("True label")
 axes[0].set_title(f"(a) Confusion matrix — {best_name}")
 axes[0].grid(False)
 

@@ -47,6 +47,7 @@ paper/*.synctex.gz
 paper/*.fls
 paper/*.fdb_latexmk
 paper/*.pdf
+!paper/paper_make_final.pdf
 
 # ── Misc ───────────────────────────────────────────────────────────
 *.pkl
